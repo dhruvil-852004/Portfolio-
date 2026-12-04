@@ -1,4 +1,4 @@
-import { ArrowUpRight, Layers, PenTool } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Layers, PenTool } from 'lucide-react';
 import { useState } from 'react';
 import {
   PROJECTS,
@@ -8,6 +8,7 @@ import {
 import { ProjectMockup, type MockupFidelity } from './ProjectMockup';
 
 interface WorkShowcaseProps {
+  onOpenLive: (project: ProjectItem) => void;
   onSelectProject: (project: ProjectItem, fidelity: MockupFidelity) => void;
 }
 
@@ -18,7 +19,7 @@ const FILTER_TABS: { id: ProjectCategory; label: string }[] = [
   { id: 'saas', label: 'SaaS & Editorial' },
 ];
 
-export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
+export function WorkShowcase({ onOpenLive, onSelectProject }: WorkShowcaseProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [fidelity, setFidelity] = useState<MockupFidelity>('hifi');
 
@@ -43,7 +44,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
               Web interfaces designed from wireframe architecture to launch.
             </h2>
             <p className="mt-3 text-base text-zinc-600">
-              Switch between High-Fidelity and Wireframe Blueprint modes to inspect the structural grid behind each project.
+              Click any project card to launch its interactive live preview, or switch to Wireframe Blueprint mode to inspect the grid structure.
             </p>
           </div>
 
@@ -125,15 +126,15 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                 }`}
               >
                 <div>
-                  {/* Live UI / Wireframe Artboard */}
+                  {/* Live UI / Wireframe Artboard — Clicking opens project LIVE */}
                   <button
                     type="button"
-                    onClick={() => onSelectProject(project, fidelity)}
-                    className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl"
-                    aria-label={`Inspect ${project.title} case study`}
+                    onClick={() => onOpenLive(project)}
+                    className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-xl cursor-pointer"
+                    aria-label={`Open ${project.title} live website`}
                   >
                     <ProjectMockup
-                      projectId={project.id}
+                      project={project}
                       fidelity={fidelity}
                       featured={isWide}
                     />
@@ -149,7 +150,13 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                   </div>
 
                   <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-zinc-950">
-                    {project.title}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLive(project)}
+                      className="text-left hover:text-[#2563EB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+                    >
+                      {project.title}
+                    </button>
                   </h3>
 
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600">
@@ -157,18 +164,23 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-zinc-200/80 pt-4">
-                  <span className="text-xs text-zinc-500 truncate pr-3">
-                    {project.tools.slice(0, 3).join(' · ')}
-                  </span>
-
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-zinc-200/80 pt-4">
                   <button
                     type="button"
                     onClick={() => onSelectProject(project, fidelity)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 transition-colors duration-150 group-hover:text-[#2563EB] whitespace-nowrap shrink-0 min-h-[36px] px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 transition-colors duration-150 hover:text-zinc-950 whitespace-nowrap shrink-0 min-h-[36px] px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
                   >
-                    <span>View Case Study</span>
+                    <span>Case Study</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenLive(project)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8] whitespace-nowrap shrink-0 min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  >
+                    <span>Open Live</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </article>

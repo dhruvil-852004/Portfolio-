@@ -14,6 +14,7 @@ export interface ProjectItem {
   role: string;
   year: string;
   featured?: boolean;
+  imagePath?: string;
   summary: string;
   overview: string;
   uxFocus: string;
@@ -102,6 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Lead Web & UI Designer',
     year: '2025',
     featured: true,
+    imagePath: '/src/assets/images/project_restro_1796291485999.jpg',
     summary:
       'Responsive restaurant discovery, seasonal menu showcase, and table reservation web experience.',
     overview:
@@ -135,6 +137,7 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Web & UI Designer',
     year: '2025',
     featured: false,
+    imagePath: '/src/assets/images/project_foodego_1796291485898.jpg',
     summary:
       'Fast, mobile-first food ordering interface with hyperlocal vendor discovery and live order tracking.',
     overview:
@@ -168,6 +171,7 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Web & UI Designer',
     year: '2025',
     featured: false,
+    imagePath: '/src/assets/images/project_neocart_1796291486909.jpg',
     summary:
       'Modern multi-vendor e-commerce storefront featuring structured catalog filtering and quick-add cart UX.',
     overview:
@@ -201,6 +205,7 @@ export const PROJECTS: ProjectItem[] = [
     role: 'UI/UX & Web Designer',
     year: '2025',
     featured: true,
+    imagePath: '/src/assets/images/project_fashionhub_1796291486857.jpg',
     summary:
       'Editorial apparel SaaS storefront builder combining lookbook merchandising with modular theme controls.',
     overview:
@@ -233,6 +238,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Omnichannel Retail',
     role: 'Web Designer',
     year: '2024',
+    imagePath: '/src/assets/images/project_oneshop_1796291487483.jpg',
     summary:
       'Unified retail marketplace interface crafted for clear brand identity, mega-menu discovery, and mobile shopping.',
     overview:
@@ -329,6 +335,8 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Scheduling & Booking SaaS',
     role: 'Web & UI Designer',
     year: '2024',
+    featured: false,
+    imagePath: '/src/assets/images/project_bookingdo_1796291487673.jpg',
     summary:
       'Versatile appointment, service, and venue reservation interface with live availability calendars.',
     overview:

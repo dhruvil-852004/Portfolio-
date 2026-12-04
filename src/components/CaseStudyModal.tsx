@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, ChevronRight, Layers, Monitor, PenTool, Smartphone, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Layers, Monitor, PenTool, Smartphone, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { ProjectMockup, type MockupFidelity, type MockupViewport } from './ProjectMockup';
@@ -8,6 +8,7 @@ interface CaseStudyModalProps {
   initialFidelity: MockupFidelity;
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
+  onOpenLive: (project: ProjectItem) => void;
 }
 
 export function CaseStudyModal({
@@ -15,6 +16,7 @@ export function CaseStudyModal({
   initialFidelity,
   onClose,
   onSelectProject,
+  onOpenLive,
 }: CaseStudyModalProps) {
   const [fidelity, setFidelity] = useState<MockupFidelity>(initialFidelity);
   const [viewport, setViewport] = useState<MockupViewport>('desktop');
@@ -76,6 +78,15 @@ export function CaseStudyModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onOpenLive(project)}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1D4ED8] whitespace-nowrap"
+            >
+              <span>Open Live</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
             {/* Viewport Switcher */}
             <div
               role="group"
@@ -155,7 +166,7 @@ export function CaseStudyModal({
         <div className="overflow-y-auto p-6 lg:p-8 space-y-8">
           {/* Interactive Artboard Showcase */}
           <ProjectMockup
-            projectId={project.id}
+            project={project}
             fidelity={fidelity}
             viewport={viewport}
             featured
