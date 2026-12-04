@@ -38,8 +38,12 @@ export function LiveProjectView({
         onExit();
       }
     };
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [onExit]);
 
   const copyLiveLink = async () => {

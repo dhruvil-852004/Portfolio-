@@ -80,7 +80,7 @@ export const HERO_METRICS = [
   {
     value: '2+ Yrs',
     label: 'Design & Frontend Craft',
-    detail: 'Lynx Softech & Grvit Infotech',
+    detail: 'Lynx Softech, Grvit Infotech & Freelance',
   },
   {
     value: '4-Wk',
@@ -411,6 +411,18 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Bridge design and development, translating complex requirements into clean, scalable code.',
       'Apply UI/UX principles and modern front-end frameworks to create engaging digital experiences.',
       'Collaborate across functions to take requirements through to finished interfaces.',
+    ],
+  },
+  {
+    role: 'Graphic Designer (Freelance)',
+    company: 'Self-Employed',
+    location: 'Surat, India',
+    period: 'Freelance · 1.6 Months',
+    highlights: [
+      'Designed brand identities, logos, social media creatives, and promotional graphics for independent clients.',
+      'Crafted high-impact digital and print visual assets using Adobe Photoshop, Illustrator, and CorelDRAW.',
+      'Managed end-to-end client briefs from initial concept exploration through final production-ready exports.',
+      'Aligned typography, color hierarchy, and visual storytelling with each client’s brand voice.',
     ],
   },
   {
